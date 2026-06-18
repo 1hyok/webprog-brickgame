@@ -175,7 +175,7 @@ function setUpPage() {
     button1.css("background-color", "white");
     button2.css("background-color", "gray");
   } else if (music == "2") {
-    button2.css("background-color", "gray");
+    button1.css("background-color", "gray");
     button2.css("background-color", "white");
   }
 
@@ -312,6 +312,7 @@ function gameOverPage() {
 
 //게임 클리어 화면
 function gameClearPage() {
+  hideAll();
   musicObj.stopMusic();
   musicObj.playClear();
   $(".backToMain").show();

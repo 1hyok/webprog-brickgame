@@ -91,6 +91,12 @@ var yellowImg = new Image();
 var yellowImg1 = new Image();
 yellowImg.src = "img/brick/yellow.png";
 yellowImg1.src = "img/brick/yellow1.png";
+
+// 패들 위 비행기 이미지 (drawPaddle 가 매 프레임 new Image() 만드는 것 방지용 프리로드)
+var userImg = { green: new Image(), blue: new Image() };
+userImg.green.src = "img/user/green.png";
+userImg.blue.src = "img/user/blue.png";
+
 var isCountdownRunning = false; // 카운트다운 상태 변수 추가
 
 //기타
@@ -349,7 +355,7 @@ function resetBoss() {
 
 function draw() {
   if (!isGameRunning){
-    console(`그리기 거부`)
+    console.log(`그리기 거부`)
     return; // 게임이 중지되면 그리지 않음
   }
   context.clearRect(0, 0, canvas.width, canvas.height); // 캔버스 초기화
@@ -574,8 +580,7 @@ function drawPaddle() {
   );
   // 카운트다운 중이 아닐 때만 비행기 이미지를 그림
   if (!isCountdownRunning) {
-    let img = new Image();
-    img.src = `img/user/${chooseColor}.png`;
+    let img = userImg[chooseColor] || userImg.green;
     let imgWidth = 50;
     let imgHeight = 50;
     context.drawImage(
@@ -768,9 +773,8 @@ function updateScoreboard(playerName, finalScore) {
 }
 
 function enlargePaddle() {
-  var centerX = paddleX;
-  paddleWidth *= 1.5;
-  paddleX = centerX;
+  // 캔버스 폭을 넘지 않도록 상한을 둬 마우스 클램프(min>max)로 패들이 잠기는 문제 방지
+  paddleWidth = Math.min(paddleWidth * 1.5, canvas.width);
 }
 
 function checkBossCollision(ball) {
@@ -792,14 +796,17 @@ function checkBossCollision(ball) {
       hideAll();
       switch (gameLevel) {
         case 1:
+        $("#earthClear .score").text("SCORE: " + totalScore);
         $("#earthClear").fadeIn(1500).css({ display: "flex" });
         gameClear();
         break;
         case 2:
+        $("#moonClear .score").text("SCORE: " + totalScore);
         $("#moonClear").fadeIn(1500).css({ display: "flex" });
         gameClear();
         break;
         case 3:
+        $("#sunClear .score").text("SCORE: " + totalScore);
         $("#sunClear").fadeIn(1500).css({ display: "flex" });
         stopGame();
         isGameAllClear = true;
@@ -863,6 +870,8 @@ function gameOver() {
 function gameClear() {
   stopGame();
   isGameCleared = true;
+  musicObj.stopMusic(); // 스테이지 클리어 시 난이도 BGM 정지
+  musicObj.playClear();
   // showNameInputScreen();
 }
 

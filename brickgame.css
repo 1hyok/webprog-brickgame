@@ -74,7 +74,8 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-image: url("img/bg/stage3Clear.png");
+  /* TODO: 전용 stage3Clear 아트가 없어 임시로 stage2Clear 이미지를 사용 (404 방지) */
+  background-image: url("img/bg/stage2Clear.png");
   background-size: 880px 880px;
 }
 #sunClear .stageClear {
@@ -343,7 +344,7 @@ canvas {
   transform: scale(1.2);
   color: red;
 }
-.choose.choose:click {
+.choose:active {
   cursor: default;
 }
 
@@ -542,17 +543,6 @@ canvas {
   text-shadow: -1px 0px darkred, 0px 1px darkred, 1px 0px darkred
 }
 
-#submitFinalScore {
-  cursor: pointer;
-  color: white;
-  text-shadow: -1px 0px green, 0px 1px green, 1px 0px green, 0px -1px green;
-}
-
-#submitFinalScore:hover {
-  transform: scale(1.2);
-  color: lightgray;
-  text-shadow: -1px 0px darkgreen, 0px 1px darkgreen, 1px 0px darkgreen, 0px -1px darkgreen;
-}
 #allClearMenu {
   position: absolute;
   background-color: rgba(0, 0, 0, 0.7);  
